@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alertas INSS • Leis & Normas</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root { font-family: system-ui, Arial, sans-serif; }
+    body { margin: 0; background:#0b1020; color:#eef1f6; }
+    header { padding:16px 20px; position:sticky; top:0; background:#0e1530; border-bottom:1px solid #243052;}
+    h1 { font-size:1.1rem; margin:0; }
+    .bar { display:flex; gap:8px; margin-top:10px; }
+    input, select, button { padding:10px; border-radius:12px; border:1px solid #2b3a63; background:#0b1020; color:#eef1f6; }
+    main { padding: 16px 20px; }
+    .card { background:#0e1530; border:1px solid #243052; border-radius:16px; padding:16px; margin-bottom:12px; }
+    .card h3 { margin:0 0 6px; font-size:1rem; }
+    .meta { opacity:.8; font-size:.85rem; }
+    .badge { font-size:.75rem; padding:2px 8px; border-radius:8px; border:1px solid #2b3a63; margin-left:6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Alertas INSS — Leis, INs e Portarias</h1>
+    <div class="bar">
+      <input id="q" placeholder="Filtrar por termo (ex: consignado)" />
+      <select id="tipo">
+        <option value="">Todos os tipos</option>
+        <option>Lei</option>
+        <option>Instrução Normativa</option>
+        <option>Portaria</option>
+        <option>Decreto</option>
+      </select>
+      <button id="buscar">Buscar agora</button>
+      <button id="ativarNoti">Ativar notificações</button>
+    </div>
+  </header>
+  <main id="lista"></main>
+
+  <script src="app.js" type="module"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
